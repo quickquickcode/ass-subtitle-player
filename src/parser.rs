@@ -19,6 +19,7 @@ pub fn parse_ass(content: &str) -> Result<Subtitle> {
         }
         if in_events {
             if line.to_ascii_lowercase().starts_with("format:") {
+                // 提取 "format:" 后的字段字符串
                 let s = &line[7..];
                 format_fields = s
                     .split(',')
