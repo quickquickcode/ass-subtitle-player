@@ -1,0 +1,32 @@
+[package]
+name = "ass-subtitle-player"
+version = "0.1.0"
+edition = "2021"
+authors = ["Subtitle Tools"]
+
+[dependencies]
+# UI framework
+eframe = { version = "0.27", default-features = true }
+egui = "0.27"
+# File dialogs (optional)
+rfd = "0.14"
+# Clipboard
+arboard = "3.4"
+# Storage
+directories = "5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Utilities
+regex = "1"
+thiserror = "1"
+anyhow = "1"
+# Time handling
+time = { version = "0.3", features = ["parsing", "formatting"] }
+# Encoding detection and decoding
+chardetng = "0.1"
+encoding_rs = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
